@@ -3,6 +3,7 @@
 #include "modules/clipboard/ClipboardService.h"
 #include "modules/clipboard/ClipboardPanel.h"
 #include "modules/clipboard/ClipboardThumbnailCache.h"
+#include "modules/launcher/LauncherPanel.h"
 #include "ui/shell/SettingsDialog.h"
 #include "platform/windows/CaretLocator.h"
 #include "infrastructure/storage/ClipboardStore.h"
@@ -945,6 +946,62 @@ class ClipboardIntegrationTests final : public QObject {
         QTest::qWait(220); // the appearance guard intentionally ignores the first 200 ms
         Q_EMIT desktop.outsidePress();
         QVERIFY(!app.clipboardPanel_->isVisible());
+        QCOMPARE(desktop.panelInputCaptured(), std::make_pair(false, false));
+    }
+    void edgeLauncherDismissesWithoutADeactivationEvent() {
+        if (!qEnvironmentVariableIsSet("MT_CLIPBOARD_NATIVE_TESTS"))
+            QSKIP("Opt in to temporary native panel hooks with MT_CLIPBOARD_NATIVE_TESTS=1");
+        QTemporaryDir dir;
+        DesktopServices desktop(dir.path());
+        Application app(dir.path(), true, desktop);
+        QVERIFY(app.start());
+        app.launcherPanel_.reset();
+        app.preview_ = false;
+        app.showLauncherAtEdge(EdgeZone::TopLeft);
+        auto& panel = *app.launcherPanel_;
+        QVERIFY(panel.isVisible());
+        QCOMPARE(desktop.panelInputCaptured(), std::make_pair(false, true));
+        const auto external = reinterpret_cast<quintptr>(GetDesktopWindow());
+        const auto deliver = [&] { QCoreApplication::sendPostedEvents(&desktop, QEvent::MetaCall); };
+        QTest::keyClick(&panel, Qt::Key_F, Qt::ControlModifier);
+        auto* search = panel.findChild<QLineEdit*>()->window();
+        QVERIFY(search->isVisible());
+        QMenu menu(&panel);
+        menu.addAction(QStringLiteral("item"));
+        menu.popup(panel.pos());
+        QVERIFY(menu.isVisible());
+        for (QWidget* inside : {static_cast<QWidget*>(&panel), search, static_cast<QWidget*>(&menu)})
+            desktop.observeLauncherPress(inside->winId());
+        deliver();
+        QVERIFY(panel.isVisible());
+        menu.hide();
+        {
+            QMenu closingMenu(&panel);
+            closingMenu.addAction(QStringLiteral("item"));
+            closingMenu.popup(panel.pos());
+            desktop.observeLauncherPress(closingMenu.winId());
+        }
+        deliver();
+        QVERIFY(panel.isVisible());
+        QDialog editor(&panel);
+        editor.open();
+        desktop.observeLauncherPress(external);
+        deliver();
+        QVERIFY(panel.isVisible());
+        editor.close();
+
+        // The old press was queued, but this is now a different showing.
+        desktop.observeLauncherPress(external);
+        panel.hide();
+        app.showLauncherAtEdge(EdgeZone::TopLeft);
+        deliver();
+        QVERIFY(panel.isVisible());
+        QTest::keyClick(&panel, Qt::Key_F, Qt::ControlModifier);
+        QVERIFY(search->isVisible());
+        desktop.observeLauncherPress(external);
+        deliver();
+        QVERIFY(!panel.isVisible());
+        QVERIFY(!search->isVisible());
         QCOMPARE(desktop.panelInputCaptured(), std::make_pair(false, false));
     }
     void caretRequestsUseMtaAndDiscardExpiredContext() {

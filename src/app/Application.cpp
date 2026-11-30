@@ -86,6 +86,7 @@ Application::~Application() {
     admin_.reset();
     if (screenLock_)
         screenLock_->shutdown();
+    (void)desktop_.watchLauncherWindow(0);
     (void)desktop_.capturePanelNavigation(false);
     (void)desktop_.setHotkeys({});
     tray_.hide();
@@ -470,6 +471,10 @@ void Application::error(const QString& message) {
 LauncherPanel& Application::launcherPanel() {
     if (!launcherPanel_) {
         launcherPanel_ = std::make_unique<LauncherPanel>(theme_, *launcher_, preview_);
+        connect(&desktop_, &DesktopServices::launcherPress, launcherPanel_.get(),
+                &LauncherPanel::handleObservedPress);
+        connect(launcherPanel_.get(), &Panel::dismissed, this,
+                [this] { (void)desktop_.watchLauncherWindow(0); });
         gestures_->setLauncherWindow(launcherPanel_.get());
         launcherPanel_->setAnimated(DesktopServices::clientAnimationsEnabled());
         launcherPanel_->setPanelOpacity(settings_.launcherOpacity);
@@ -1138,6 +1143,12 @@ void Application::showLauncherAtEdge(EdgeZone zone) {
     if (clipboardPanel_)
         clipboardPanel_->hide();
     panel.showNear({x, y});
+    // Hover does not guarantee foreground activation, so a click on the
+    // previous foreground window may never produce a Qt deactivation event.
+    if (!preview_ && panel.isVisible()) {
+        if (auto result = desktop_.watchLauncherWindow(panel.winId()); !result)
+            error(result.error());
+    }
 }
 void Application::seedPreview() {
     if (launcher_->catalog().items.isEmpty()) {

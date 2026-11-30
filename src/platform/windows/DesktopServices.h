@@ -67,6 +67,8 @@ class DesktopServices final : public QObject {
     static int runShellHelper(bool persistentIcons = false);
     // Keyboard and mouse hooks for the non-activating clipboard panel.
     std::expected<void, QString> capturePanelNavigation(bool enabled, bool keepMouse = false);
+    // Observe presses outside this HWND and its owned windows. Zero ends the watch.
+    std::expected<void, QString> watchLauncherWindow(quintptr window);
     // Actual hook state, for diagnostics: keyboard, mouse.
     std::pair<bool, bool> panelInputCaptured() const;
     // While set, mouse side buttons are swallowed and reported as sideButton().
@@ -77,10 +79,14 @@ class DesktopServices final : public QObject {
     void panelKey(int key, bool shift, bool control, bool down);
     // A mouse press landed on a window of another process.
     void outsidePress();
+    // Native ownership excluded the launcher. Qt popups can still belong to it.
+    void launcherPress(quintptr hitWindow);
     // M4 (back) reports +1, M5 (forward) -1; one signal per press.
     void sideButton(int direction);
 
   private:
+    friend class ClipboardIntegrationTests;
+    void observeLauncherPress(quintptr hitWindow);
     struct Impl;
     std::unique_ptr<Impl> impl_;
 };

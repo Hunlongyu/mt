@@ -34,6 +34,7 @@ class LauncherPanel final : public Panel {
     void fitToWorkArea(const QRect& area);
     void showNear(QPoint anchor, bool activate = true);
     void showCentered(QPoint center, bool activate = true);
+    void handleObservedPress(quintptr hitWindow);
     void acceptIcon(const QString& id, const QString& source, const QImage& image);
   Q_SIGNALS:
     void iconPriorityChanged(const QStringList& ids);
@@ -94,6 +95,7 @@ class LauncherPanel final : public Panel {
     void launchCategory(const QString& category);
     void ensureIcon(const LaunchItem& item);
     void checkFocusLater();
+    bool ownsWidget(QWidget* widget) const;
     Theme& theme_;
     LauncherService& service_;
     const bool preview_;

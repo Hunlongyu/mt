@@ -1068,18 +1068,21 @@ bool LauncherPanel::event(QEvent* e) {
         checkFocusLater();
     return Panel::event(e);
 }
+bool LauncherPanel::ownsWidget(QWidget* widget) const {
+    for (auto* current = widget; current; current = current->parentWidget())
+        if (current == this)
+            return true;
+    return false;
+}
+void LauncherPanel::handleObservedPress(quintptr hitWindow) {
+    if (isVisible() && !preview_ && !ownsWidget(QWidget::find(hitWindow)) &&
+        !ownsWidget(QApplication::activeModalWidget()))
+        hide();
+}
 void LauncherPanel::checkFocusLater() {
     QTimer::singleShot(100, this, [this] {
-        const auto owned = [this](QWidget* widget) {
-            // Owned tool windows/dialogs are separate windows; QWidget's visual
-            // ancestry check does not describe this window ownership group.
-            for (auto* current = widget; current; current = current->parentWidget())
-                if (current == this)
-                    return true;
-            return false;
-        };
-        if (isVisible() && !preview_ && !owned(QApplication::activeWindow()) &&
-            !owned(QApplication::activeModalWidget()) && !owned(QApplication::activePopupWidget()))
+        if (isVisible() && !preview_ && !ownsWidget(QApplication::activeWindow()) &&
+            !ownsWidget(QApplication::activeModalWidget()) && !ownsWidget(QApplication::activePopupWidget()))
             hide();
     });
 }

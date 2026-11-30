@@ -134,6 +134,9 @@ struct DesktopServices::Impl {
     wil::unique_handle mutex;
     wil::unique_hhook navigationHook;
     wil::unique_hhook mouseHook;
+    bool clipboardMouse = false;
+    quintptr launcherWindow = 0;
+    quint64 launcherWatchGeneration = 0;
     std::unique_ptr<CaretLocator> caret;
     bool sideCapture = false;
     int sideHeld = 0; // a swallowed side-button press whose release must be swallowed too
@@ -143,6 +146,20 @@ struct DesktopServices::Impl {
     QMap<int, Key> keys;
     std::array<bool, 256> capturedKeys{};
     static inline Impl* hookOwner = nullptr;
+    std::expected<void, QString> updateMouseHook() {
+        if (clipboardMouse || launcherWindow) {
+            if (!mouseHook)
+                mouseHook.reset(SetWindowsHookExW(WH_MOUSE_LL, &Impl::mouse, GetModuleHandleW(nullptr), 0));
+            if (!mouseHook)
+                return std::unexpected(tx(u"无法启用面板鼠标监听（%1）").arg(GetLastError()));
+            hookOwner = this;
+        } else {
+            mouseHook.reset();
+            if (!navigationHook && hookOwner == this)
+                hookOwner = nullptr;
+        }
+        return {};
+    }
     static LRESULT CALLBACK procedure(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) noexcept {
         auto* self = reinterpret_cast<Impl*>(GetWindowLongPtrW(hwnd, GWLP_USERDATA));
         if (msg == WM_NCCREATE) {
@@ -275,13 +292,18 @@ struct DesktopServices::Impl {
             if (e.dwExtraInfo == ownInputTag)
                 return CallNextHookEx(nullptr, code, message, data);
             if (message == WM_LBUTTONDOWN || message == WM_RBUTTONDOWN ||
-                message == WM_MBUTTONDOWN) {
-                DWORD pid = 0;
-                GetWindowThreadProcessId(WindowFromPoint(e.pt), &pid);
-                if (pid != GetCurrentProcessId())
-                    QMetaObject::invokeMethod(
-                        self->owner, [owner = self->owner] { Q_EMIT owner->outsidePress(); },
-                        Qt::QueuedConnection);
+                message == WM_MBUTTONDOWN || (self->launcherWindow && message == WM_XBUTTONDOWN)) {
+                const HWND hit = WindowFromPoint(e.pt);
+                if (self->launcherWindow)
+                    self->owner->observeLauncherPress(reinterpret_cast<quintptr>(hit));
+                if (self->clipboardMouse && message != WM_XBUTTONDOWN) {
+                    DWORD pid = 0;
+                    GetWindowThreadProcessId(hit, &pid);
+                    if (pid != GetCurrentProcessId())
+                        QMetaObject::invokeMethod(
+                            self->owner, [owner = self->owner] { Q_EMIT owner->outsidePress(); },
+                            Qt::QueuedConnection);
+                }
             }
             if (message == WM_XBUTTONDOWN || message == WM_XBUTTONUP) {
                 const auto button = HIWORD(e.mouseData);
@@ -799,33 +821,54 @@ int DesktopServices::runShellHelper(bool persistentIcons) {
     return persistentIcons ? (payload.isEmpty() ? 0 : 3) : respondToShellRequest(payload, false);
 }
 std::expected<void, QString> DesktopServices::capturePanelNavigation(bool enabled, bool keepMouse) {
-    const bool mouse = enabled || keepMouse;
+    impl_->clipboardMouse = enabled || keepMouse;
     if (!enabled) {
         impl_->navigationHook.reset();
         impl_->capturedKeys.fill(false);
     }
-    if (!mouse) {
-        impl_->mouseHook.reset();
+    if (!impl_->clipboardMouse) {
         impl_->sideCapture = false;
         impl_->sideHeld = 0;
     }
-    if (!enabled && !mouse) {
-        if (Impl::hookOwner == impl_.get())
-            Impl::hookOwner = nullptr;
-        return {};
-    }
-    Impl::hookOwner = impl_.get();
     const auto module = GetModuleHandleW(nullptr);
     if (enabled && !impl_->navigationHook)
         impl_->navigationHook.reset(SetWindowsHookExW(WH_KEYBOARD_LL, &Impl::keyboard, module, 0));
-    if (mouse && !impl_->mouseHook)
-        impl_->mouseHook.reset(SetWindowsHookExW(WH_MOUSE_LL, &Impl::mouse, module, 0));
-    if ((enabled && !impl_->navigationHook) || (mouse && !impl_->mouseHook)) {
+    if (enabled && !impl_->navigationHook) {
         const auto error = GetLastError();
         (void)capturePanelNavigation(false);
         return std::unexpected(tx(u"无法启用面板键盘导航（%1）").arg(error));
     }
-    return {};
+    auto result = impl_->updateMouseHook();
+    if (!result && impl_->clipboardMouse)
+        (void)capturePanelNavigation(false);
+    return result;
+}
+std::expected<void, QString> DesktopServices::watchLauncherWindow(quintptr window) {
+    ++impl_->launcherWatchGeneration;
+    impl_->launcherWindow = window;
+    auto result = impl_->updateMouseHook();
+    if (!result)
+        impl_->launcherWindow = 0;
+    return result;
+}
+void DesktopServices::observeLauncherPress(quintptr hitWindow) {
+    if (!hitWindow || !impl_->launcherWindow)
+        return;
+    const auto hit = reinterpret_cast<HWND>(hitWindow);
+    if (reinterpret_cast<quintptr>(GetAncestor(hit, GA_ROOTOWNER)) == impl_->launcherWindow)
+        return;
+    // A queued press must not dismiss a panel reopened before the hook returns to Qt.
+    const auto root = GetAncestor(hit, GA_ROOT);
+    DWORD pid = 0;
+    GetWindowThreadProcessId(root, &pid);
+    QMetaObject::invokeMethod(this, [this, root, pid, generation = impl_->launcherWatchGeneration] {
+        if (generation != impl_->launcherWatchGeneration)
+            return;
+        // A stack-allocated Qt menu can close and destroy its HWND on this click.
+        if (pid == GetCurrentProcessId() && !IsWindow(root))
+            return;
+        Q_EMIT launcherPress(reinterpret_cast<quintptr>(root));
+    }, Qt::QueuedConnection);
 }
 std::pair<bool, bool> DesktopServices::panelInputCaptured() const {
     return {static_cast<bool>(impl_->navigationHook), static_cast<bool>(impl_->mouseHook)};
