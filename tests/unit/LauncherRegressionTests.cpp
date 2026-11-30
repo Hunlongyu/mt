@@ -24,7 +24,9 @@
 #include <QLineEdit>
 #include <QListWidget>
 #include <QMenu>
+#include <QMessageBox>
 #include <QMimeData>
+#include <QPointer>
 #include <QPushButton>
 #include <QSpinBox>
 #include <QScopeGuard>
@@ -576,6 +578,55 @@ class LauncherRegressionTests final : public QObject {
         key(QApplication::focusWidget(), Qt::Key_F2);
         QCOMPARE(title, tx(u"编辑启动项"));
     }
+    void deleteConfirmationNamesItemAndEmphasizesYes_data() {
+        QTest::addColumn<QString>("mode");
+        QTest::addColumn<bool>("click");
+        QTest::addColumn<bool>("confirm");
+        QTest::newRow("light-click-no") << QStringLiteral("light") << true << false;
+        QTest::newRow("dark-click-yes") << QStringLiteral("dark") << true << true;
+        QTest::newRow("dark-escape") << QStringLiteral("dark") << false << false;
+        QTest::newRow("light-enter") << QStringLiteral("light") << false << true;
+    }
+    void deleteConfirmationNamesItemAndEmphasizesYes() {
+        QFETCH(QString, mode);
+        QFETCH(bool, click);
+        QFETCH(bool, confirm);
+        QTemporaryDir dir;
+        LauncherService service(dir.filePath(QStringLiteral("launcher.json")));
+        QVERIFY(service.load());
+        const auto entry = item(tx(u"<b>研发 & 构建</b>完整启动项名称"));
+        const auto neighbor = item(tx(u"相邻启动项"));
+        const auto category = service.catalog().selectedCategory;
+        QVERIFY(service.put(category, 0, entry));
+        QVERIFY(service.put(category, 1, neighbor));
+        QTRY_VERIFY(!service.busy());
+        Theme theme;
+        theme.apply(mode);
+        LauncherPanel panel(theme, service, true);
+        panel.showNear({20, 20});
+
+        key(tile(panel, 0), Qt::Key_Delete);
+        QPointer<QMessageBox> box = panel.findChild<QMessageBox*>();
+        QVERIFY(box && box->isVisible());
+        QVERIFY(box->text().contains(entry.name));
+        QVERIFY(box->text().contains(tx(u"原文件不会删除")));
+        QCOMPARE(box->textFormat(), Qt::PlainText);
+        auto* yes = box->button(QMessageBox::Yes);
+        auto* no = box->button(QMessageBox::No);
+        QVERIFY(yes && no && yes->isVisible() && no->isVisible());
+        QVERIFY(no->mapTo(box, no->rect().topRight()).x() < yes->mapTo(box, QPoint()).x());
+        QCOMPARE(box->defaultButton(), yes);
+        // A reorder queued before the answer moves the neighbor into the selected slot.
+        QVERIFY(service.move(entry.id, category, 1));
+        if (click)
+            QTest::mouseClick(confirm ? yes : no, Qt::LeftButton);
+        else
+            QTest::keyClick(box, confirm ? Qt::Key_Return : Qt::Key_Escape);
+        QVERIFY(!box || !box->isVisible());
+        QTRY_VERIFY(!service.busy());
+        QCOMPARE(service.catalog().categories[service.catalog().categoryIndex(category)].slots[0], neighbor.id);
+        QCOMPARE(service.catalog().items.contains(entry.id), !confirm);
+    }
     void keypadEnterLaunchesFromFocusedGridAndSearch() {
         QTemporaryDir dir;
         auto catalog = LauncherCatalog::empty();
@@ -736,7 +787,7 @@ class LauncherRegressionTests final : public QObject {
         QVERIFY(title->text().isEmpty());
         panel.showNear({20, 20});
         hover(0, true);
-        QVERIFY(service.erase(category, 0));
+        QVERIFY(service.erase(entry.id));
         QTRY_VERIFY(title->text().isEmpty());
         hover(0, false);
     }

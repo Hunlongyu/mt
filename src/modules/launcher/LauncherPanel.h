@@ -91,7 +91,7 @@ class LauncherPanel final : public Panel {
     void activateItem(const QString& id);
     // Launches a (possibly adjusted) copy of an item and applies auto-hide.
     void launchCopy(const LaunchItem& item);
-    void deleteItem(int index);
+    void deleteItem(const QString& id);
     void launchCategory(const QString& category);
     void ensureIcon(const LaunchItem& item);
     void checkFocusLater();

@@ -525,13 +525,30 @@ void LauncherPanel::launchCategory(const QString& category) {
     if (!preview_)
         hide();
 }
-void LauncherPanel::deleteItem(int index) {
-    if (itemAt(index).isEmpty())
+void LauncherPanel::deleteItem(const QString& id) {
+    const auto& items = service_.catalog().items;
+    const auto item = items.constFind(id);
+    if (item == items.cend())
         return;
-    if (QMessageBox::question(this, tx(u"删除启动项"), tx(u"移除此启动项？原文件不会删除。"),
-                              QMessageBox::Yes | QMessageBox::No,
-                              QMessageBox::No) == QMessageBox::Yes)
-        service_.erase(categoryId(), absoluteSlot(index));
+    auto* dialog = new QMessageBox(QMessageBox::Question, tx(u"删除启动项"), {},
+                                   QMessageBox::Yes | QMessageBox::No, this);
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    dialog->setOption(QMessageBox::Option::DontUseNativeDialog);
+    dialog->setTextFormat(Qt::PlainText);
+    dialog->setText(tx(u"确定移除启动项「%1」吗？\n原文件不会删除。").arg(item->name));
+    // The button box reads the platform order at construction. Repolish it
+    // with the No-then-Yes layout while keeping both standard button roles.
+    auto* buttons = dialog->findChild<QDialogButtonBox*>();
+    buttons->ensurePolished();
+    buttons->setStyleSheet(QStringLiteral("QDialogButtonBox { button-layout: %1; }")
+                               .arg(QDialogButtonBox::GnomeLayout));
+    dialog->setDefaultButton(QMessageBox::Yes);
+    dialog->setEscapeButton(QMessageBox::No);
+    connect(dialog, &QDialog::finished, this, [this, id](int result) {
+        if (result == QMessageBox::Yes)
+            service_.erase(id);
+    });
+    dialog->open();
 }
 void LauncherPanel::addItem() {
     const auto& catalog = service_.catalog();
@@ -659,7 +676,7 @@ void LauncherPanel::contextMenu(int index, QPoint point) {
         action->setEnabled(!current);
     }
     menu.addSeparator();
-    menu.addAction(tx(u"删除（Delete）"), this, [this, index] { deleteItem(index); });
+    menu.addAction(tx(u"删除（Delete）"), this, [this, id] { deleteItem(id); });
     menu.addAction(tx(u"属性（F2）"), this, [this, index] { editItem(index); });
     menu.exec(point);
 }
@@ -826,7 +843,7 @@ void LauncherPanel::keyPressEvent(QKeyEvent* event) {
     else if (key == Qt::Key_F2)
         editItem(selected_);
     else if (key == Qt::Key_Delete)
-        deleteItem(selected_);
+        deleteItem(itemAt(selected_));
     else if (key == Qt::Key_Home || key == Qt::Key_End) {
         // First / last real item on this page.
         int target = -1;

@@ -99,12 +99,15 @@ bool LauncherService::put(const QString& category, int slot, LaunchItem item, Co
                       auto& c) { return c.put(c.categoryIndex(category), slot, item); },
                   std::move(done));
 }
-bool LauncherService::erase(const QString& category, int slot, Completion done) {
+bool LauncherService::erase(const QString& itemId, Completion done) {
     return change(
-        [category, slot](auto& c) -> Result {
-            if (!c.erase(c.categoryIndex(category), slot))
-                return std::unexpected(tx(u"启动项不存在"));
-            return {};
+        [itemId](auto& c) -> Result {
+            for (int category = 0; category < c.categories.size(); ++category) {
+                const int slot = static_cast<int>(c.categories[category].slots.indexOf(itemId));
+                if (slot >= 0 && c.erase(category, slot))
+                    return {};
+            }
+            return std::unexpected(tx(u"启动项不存在"));
         },
         std::move(done));
 }

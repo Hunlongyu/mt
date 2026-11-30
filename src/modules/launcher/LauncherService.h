@@ -26,7 +26,7 @@ class LauncherService final : public QObject {
     }
     // bool means queued, not saved; completion is delivered on the GUI thread.
     bool put(const QString& category, int slot, LaunchItem item, Completion done = {});
-    bool erase(const QString& category, int slot, Completion done = {});
+    bool erase(const QString& itemId, Completion done = {});
     bool move(const QString& itemId, const QString& category, int slot, Completion done = {});
     bool insertBlank(const QString& category, int slot, Completion done = {});
     bool renameCategory(const QString& category, const QString& name, Completion done = {});
