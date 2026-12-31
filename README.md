@@ -1,8 +1,16 @@
 # MT
 
+[![最新正式版](https://img.shields.io/github/v/release/Hunlongyu/mt?label=%E6%AD%A3%E5%BC%8F%E7%89%88&color=0e9179)](https://github.com/Hunlongyu/mt/releases/latest)
+[![所有版本的附件下载总次数](https://img.shields.io/github/downloads/Hunlongyu/mt/total?label=%E4%B8%8B%E8%BD%BD%E6%AC%A1%E6%95%B0&color=2563eb)](https://github.com/Hunlongyu/mt/releases)
+
 MT 是一款 Windows x64 桌面工具。用快捷键在鼠标旁打开启动面板，在输入光标旁调出剪贴板历史。鼠标手势和锁屏按需开启，四项功能都在同一个设置窗口里管理。
 
 **[下载 mt.exe](https://github.com/Hunlongyu/mt/releases/latest/download/mt.exe)** · [正式版与校验文件](https://github.com/Hunlongyu/mt/releases/latest) · [使用指南](docs/usage.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/mt-panels-dark.png">
+  <img src="docs/images/mt-panels-light.png" alt="MT 实际界面截图，左侧为启动面板，右侧为剪贴板历史，使用示例数据">
+</picture>
 
 ## 开始使用
 
