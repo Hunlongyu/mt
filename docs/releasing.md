@@ -1,55 +1,32 @@
-# 构建与发布
+# Windows 构建与发布
 
-用户于 2026-10-30 授权发布首个版本 v0.1.0，随后明确要求发布包含本轮修复的 v0.1.1。后续版本仍需明确发布指令；普通提交与推送不等于发布新版本。
+只有在获得明确发布授权后才推送版本标签。[发布工作流](../.github/workflows/windows.yml) 仅由推送 `v*.*.*` 标签触发，普通分支推送和 PR 不触发，也没有手动入口。
 
-## 工作流
+1. 核对 [Cargo.toml](../Cargo.toml) 中 `mt` 的完整版本及锁文件。标签为 `v` 加完整版本，主、次、补丁版本均不允许前导零。例如 `0.2.0-dev.0` 只能使用 `v0.2.0-dev.0`，不能直接发布为 `v0.2.0`。
+2. 检查本地和远端没有同名标签或 Release，确认功能范围、桌面验收结果和依赖许可。可在 `docs/releases/<标签>.md` 写中文发布说明，缺省时自动生成。仅推送已授权的单个标签。
+3. Windows x64 MSVC 构建任务校验官方仓库、标签和完整版本，依次执行格式检查、Clippy、主程序及更新清单测试、Release 构建和打包。所有标签共用[发布队列](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)，从选择上一版到发布结束依次执行。
+4. 构建成功后，发布任务校验下载的产物和远端标签指向。含预发布后缀的标签只创建预发布。正式版发布前再次检查历史正式版本，较老标签不会抢占 Latest。[GitHub CLI](https://cli.github.com/manual/gh_release_create) 先把资产上传到草稿，再公开 Release。中断后先核对是否有同名草稿，禁止直接覆盖。
+5. 发布后核对提交、版本、资产摘要和下载结果。正式版另按下文验收更新清单。CI 不代替真实桌面交互和独立机器验收。
 
-GitHub Actions 仅在推送匹配 `v*.*.*` 的版本标签时触发；普通分支推送、PR 和手动入口均不启动工作流。检出源码后，先校验三段版本号为无前导零的非负整数，并与 CMake 项目版本一致；保留下文约定的预发布后缀支持。标签格式或版本不符时，在下载 SDK 和编译前终止。
+Actions 产物 `mt-windows-x64` 保留 14 天，与 Release 共用以下文件。
 
-`.github/workflows/windows.yml` 使用 Windows 2022 / MSVC 2022，下载 [yuanpeirong/buildQt 的 Qt6.11.2_rev0](https://github.com/yuanpeirong/buildQt/releases/tag/Qt6.11.2_rev0) 中的 `Qt_6.11.2-static-Release_msvc2022_64_RP.7z`。它以 `-static -static-runtime` 构建，TLS 使用系统 Schannel。RP 包含 Base、Tools、Translations、SVG，满足当前依赖；Tools 仅为构建工具，不作为应用运行组件分发。
+- `mt.exe` 为单文件程序。
+- `mt-<版本>-windows-x64.zip` 包含同一程序、项目许可和第三方许可材料。更新依赖时用 `cargo tree --locked --target x86_64-pc-windows-msvc -e normal --prefix none` 核对[运行依赖许可清单](../resources/licenses/cargo-runtime.txt)，同步包名、版本和适用的许可声明。
+- 正式版的 `latest.json` 是 NSH 更新清单，`mt.exe.zst` 是符合条件时才生成的增量补丁。
+- `SHA256SUMS.txt` 列出本次发布的程序、压缩包、更新清单和补丁各自的 SHA-256。预发布只有程序、压缩包和校验清单。
 
-版本、资产地址、SDK SHA-256 和官方对应源码的 SHA-256 均固定在 `scripts/dependencies.json`。CI 按清单与下载脚本哈希缓存，不使用浮动 latest；升级 SDK 时需同步清单、中文翻译、许可说明，并重跑构建与隔离验证。预编译包由第三方维护，不是 Qt 官方二进制；`scripts/build-qt.ps1` 提供官方源码构建与修改后重新链接的替代路径。
+## 正式版更新清单
 
-随后构建 MT、执行 CTest、重建 HTML 原型、检查独立目录预览、更新替换和失败保护，打包并保存 14 天。构建和验证成功后，才进入具有 `contents: write` 权限的 Release 任务。
+[生成器](../examples/update_manifest.rs) 以 Cargo 版本为准。应用标识为 `dev.hly.com.mt`，平台取自 `nsh_updater::platform()`，Windows x64 对应 `windows-x86_64`。版本和补丁的 `from` 都是无 `v` 前缀的三段版本号。完整程序地址为 `https://github.com/Hunlongyu/mt/releases/download/v<版本>/mt.exe`，清单记录实际文件的字节数和 SHA-256。
 
-## 版本与资产
+构建任务通过 GitHub 的 [Latest Release API](https://docs.github.com/en/rest/releases/releases#get-the-latest-release) 选择上一正式版，排除草稿、预发布和不规范标签。校验仓库、标签页、程序下载地址、上传状态、大小和 GitHub 提供的 `sha256:` 摘要。新旧程序均须非空且不超过 128 MiB。若没有可验证的旧程序、下载失败、摘要不符或基线版本不低于目标版本，则只提供完整程序。
 
-版本唯一来源是 `CMakeLists.txt` 中的 `project(mt VERSION X.Y.Z)`。正式标签为对应的 `vX.Y.Z`；带 `-beta.N` 等后缀的标签发布为 prerelease，不进入稳定更新通道。禁止覆盖已有标签与资产。
+生成器直接用两版 `mt.exe` 的原始字节调用 `nsh_updater::delta::make`。补丁必须比新程序小，且经 `delta::apply` 重建并校验通过，才会写到同目录的 `mt.exe.zst`。补丁条目记录自身大小、SHA-256 和下载地址，`base`、`result` 分别是旧程序与新程序的 SHA-256。补丁生成或重建出错会停止发布。
 
-- `mt.exe`：固定程序文件名，供直接下载和更新使用，不追加版本、平台或架构后缀。Actions 的 `mt-windows-x64` 是产物集合名，其中的程序同样为 `mt.exe`。
-- `mt-X.Y.Z-windows-x64.zip`：EXE 与许可证。
-- `mt-X.Y.Z-source-with-dependencies.zip`：应用源码、固定 Qt 与 WIL 源码、许可证和重建脚本。
-- `SHA256SUMS.txt`：资产校验清单；应用直接核验 GitHub API 的资产 digest。
+清单直接来自官方 GitHub HTTPS，或由 GitHub API 提供官方资产大小和摘要后经镜像校验获取。未使用额外签名。镜像仅可传输已有可信大小和摘要的文件。首次接入时，旧版无需已发布过更新清单。
 
-此命名从后续构建开始生效。已发布 v0.1.0 的程序名仍为 `mt-windows-x64.exe`，其更新检查也只识别旧名；用户需手动下载首个采用新文件名的版本一次，之后按 `mt.exe` 继续自动更新。不修改既有 Release 资产。
+## 验收
 
-确认功能范围与本地相关验证后，在 `docs/releases/vX.Y.Z.md` 编写中文发布说明。将下例中的版本替换为 CMake 项目中的未发布版本，确认本地与远端不存在同名标签，再推送本次单个标签：
-
-```powershell
-$releaseTag = 'vX.Y.Z'
-git tag $releaseTag
-git push origin $releaseTag
-```
-
-标签工作流重新构建和验证该提交，成功后创建 Release 并上传资产。优先采用对应版本的发布说明；没有说明文件时才生成 GitHub 默认说明。发布后核对标签提交、资产 SHA-256、EXE 版本、源码材料和下载可用性，不覆盖已有版本。
-
-## 使用修改后的 Qt 重建
-
-安装支持 C++23 的 MSVC、Windows SDK、CMake 3.29+、Ninja、Python 3.12+、PowerShell 7，将源码材料解压到短路径，例如 `C:/mt-source`。发布打包同样需要 Python 3.12+，使用标准库流式读取 Qt 源码归档并提取许可，不依赖宿主的 xz 解码器。
-
-```powershell
-./scripts/build-qt.ps1 -InstallRoot C:/mt-deps/qt -WorkRoot C:/mt-deps/build -ArchiveRoot ./dependencies
-./scripts/build.ps1 -QtRoot C:/mt-deps/qt
-```
-
-首次构建在 `WorkRoot` 下展开 Qt。可修改展开的 `qtbase-everywhere-src-6.11.2` 或 `qtsvg-everywhere-src-6.11.2` 后重跑脚本；脚本保留源码修改。存在 `third_party/wil` 时，CMake 使用本地依赖，不获取 WIL。源码构建脚本裁掉 MT 不使用的 OpenGL 和 SQL 驱动，目标是可重建、可重新链接，不承诺与预编译 SDK 逐字节一致。
-
-提供完整应用源码，支持重新编译和链接，无需闭源对象文件。生成的 EXE 可直接运行，不要求官方签名。
-
-## 发布前检查
-
-- CI 编译、单测、原型、隔离启动与打包均通过。
-- 标签、CMake 版本、EXE 版本和说明一致。
-- 附带 Qt、WIL、Lucide 及内置第三方许可与完整对应源码。
-- 在独立数据目录验证升级，确认配置与数据库保留、失败可恢复。
-- 列出未验证的系统、硬件、权限和多屏范围；CI 不替代桌面或跨机器验收。
+- 在 Windows x64 运行 `cargo test --locked --example update_manifest`，用合成字节验证正式版本检查、NSH 清单读取、补丁重建和全量回退，无需下载或运行旧版程序。
+- 正式版本可在独立目录准备本次的 `mt.exe`，运行 `cargo run --locked --example update_manifest -- <目录>`。验证补丁时追加上一版的无前缀版本号、旧程序路径、GitHub 返回的 64 位小写十六进制摘要。每次使用新目录，生成器不覆盖已有清单和补丁。
+- 正式发布后核对[当前更新清单](https://github.com/Hunlongyu/mt/releases/latest/download/latest.json)与目标 Release 一致，分别验证从上一正式版增量更新和无适用补丁时的完整下载。预发布后检查正式版入口保持不变。替换、取消和回退验收见[更新设计](updating.md)。

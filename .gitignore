@@ -1,40 +1,27 @@
-# Generated build outputs
-/out/
-/build/
-/build-*/
+/target/
 /dist/
+/out/
 /.cache/
 /.vs/
-CMakeUserPresets.json
-CMakeCache.txt
-CMakeFiles/
-compile_commands.json
-
-# Local IDE state
+/.idea/
+*.pdb
 *.user
 *.suo
-*.userosscache
 
-# Runtime data and local secrets
+# 本机数据、临时更新目录及诊断
 /data/
+clipboard-rust.json
+updates.json
+clipboard-rust.sqlite3
+clipboard-rust.sqlite3-*
+clipboard-rust.sqlite3.*
 /logs/
 /artifacts/
 /.env
 /.env.*
 !.env.example
-
-# Generated offline prototypes and local preview logs
-/prototypes/desktop/index.html
-/prototypes/settings/index.html
-/prototypes/settings/server.*.log
-/prototypes/settings/assets/icon-manifest.json
-/prototypes/app-icons/
 /.mt-update-*/
-
-# Archives and dependency sources created by release packaging
-/third_party/
-/dependencies/
-
-# Local development history contains workstation-specific diagnostics/screenshots.
 /docs/ai/
 /prototypes/**/evidence/
+/.impeccable/review/
+/.impeccable/questions/

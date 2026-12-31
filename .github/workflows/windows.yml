@@ -8,93 +8,115 @@ permissions:
   contents: read
 
 concurrency:
-  group: windows-${{ github.ref }}
-  cancel-in-progress: false
+  # Keep selection of the previous release and promotion of the new one in one queue.
+  group: windows-release
+  queue: max
 
 jobs:
   build:
     runs-on: windows-2022
-    timeout-minutes: 120
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: 校验发布标签与项目版本
+      - name: 校验标签与 Cargo 版本
         shell: pwsh
         env:
           MT_RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          $ErrorActionPreference = 'Stop'
-          $component = '(?:0|[1-9][0-9]*)'
-          $pattern = "^v(?<version>$component\.$component\.$component)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$"
-          if ($env:MT_RELEASE_TAG -cnotmatch $pattern) { throw '发布标签格式无效，应为 vX.Y.Z 或约定的预发布标签。' }
-          $tagVersion = $matches['version']
-          $cmakeText = Get-Content -Raw -LiteralPath 'CMakeLists.txt'
-          if ($cmakeText -notmatch 'project\(mt VERSION (\d+\.\d+\.\d+)') { throw '无法读取 CMake 项目版本。' }
-          if ($tagVersion -cne $matches[1]) { throw '发布标签与 CMake 项目版本不一致。' }
-      - name: 初始化 MSVC
-        id: toolchain
-        shell: pwsh
-        run: |
-          . ./scripts/msvc.ps1
-          Import-MsvcEnvironment
-          "toolset=$($env:VCToolsVersion.TrimEnd('\'))" >> $env:GITHUB_OUTPUT
-      - name: 缓存静态 Qt 与源码归档
-        id: qt-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            C:\mt-deps\sdk
-            C:\mt-deps\archives
-          key: qt-static-prebuilt-${{ hashFiles('scripts/get-qt.ps1', 'scripts/dependencies.json') }}
-      - name: 下载并校验静态 Qt 6.11.2
-        if: steps.qt-cache.outputs.cache-hit != 'true'
-        shell: pwsh
-        run: ./scripts/get-qt.ps1
-      - name: 构建并运行测试
-        shell: pwsh
-        run: ./scripts/build.ps1 -QtRoot C:/mt-deps/sdk/6.11.2-static/msvc2022_64_RP
-      - name: 验证原型构建
-        shell: pwsh
-        run: |
-          node prototypes/desktop/build.mjs
+          if ($env:GITHUB_REPOSITORY -cne 'Hunlongyu/mt' -or $env:GITHUB_SERVER_URL -cne 'https://github.com') {
+            throw '更新清单只允许从 GitHub 的 Hunlongyu/mt 仓库发布'
+          }
+          $number = '(?:0|[1-9][0-9]*)'
+          $pattern = "^v$number\.$number\.$number(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$"
+          if ($env:MT_RELEASE_TAG -cnotmatch $pattern) { throw '发布标签格式无效' }
+          $metadata = cargo metadata --locked --no-deps --format-version 1 | ConvertFrom-Json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node prototypes/settings/build.mjs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: 验证单 EXE 隔离启动
-        shell: pwsh
-        run: ./scripts/verify-preview.ps1
-      - name: 验证更新替换与失败保护
-        shell: pwsh
-        run: ./scripts/verify-update.ps1
-      - name: 准备源码归档工具
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.13'
-      - name: 打包发布文件与重建材料
-        timeout-minutes: 5
+          $mt = $metadata.packages | Where-Object name -CEQ 'mt'
+          if ($env:MT_RELEASE_TAG -cne "v$($mt.version)") { throw '发布标签与 mt 完整版本不一致' }
+      - name: 检查格式
+        run: cargo fmt --all -- --check
+      - name: 静态检查
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: 运行测试
+        run: cargo test --locked
+      - name: 验证更新清单与增量重建
+        run: cargo test --locked --example update_manifest
+      - name: 构建 Windows x64 程序
+        run: cargo build --locked --release --bin mt
+      - name: 打包程序和许可
         shell: pwsh
         env:
           MT_RELEASE_TAG: ${{ github.ref_name }}
-        run: ./scripts/package-release.ps1 -ArchiveRoot C:/mt-deps/archives -Tag $env:MT_RELEASE_TAG
-      - name: 保存构建产物
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        run: |
+          New-Item -ItemType Directory -Path dist | Out-Null
+          Copy-Item -LiteralPath target/release/mt.exe -Destination dist/mt.exe
+          $zip = "dist/mt-$($env:MT_RELEASE_TAG.Substring(1))-windows-x64.zip"
+          New-Item -ItemType Directory -Path dist/resources/icons/lucide -Force | Out-Null
+          Copy-Item -LiteralPath resources/licenses -Destination dist/resources/licenses -Recurse
+          Copy-Item -LiteralPath resources/icons/lucide/LICENSE.txt -Destination dist/resources/icons/lucide/LICENSE.txt
+          Compress-Archive -LiteralPath dist/mt.exe,LICENSE,THIRD_PARTY_NOTICES.md,dist/resources -DestinationPath $zip
+      - name: 生成正式版更新清单及可用的增量补丁
+        if: ${{ !contains(github.ref_name, '-') }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          function Get-PreviousRelease {
+            $json = gh api --hostname github.com repos/Hunlongyu/mt/releases/latest
+            if ($LASTEXITCODE -ne 0) { throw '未取得上一版信息' }
+            $release = $json | ConvertFrom-Json
+            $tag = $release.tag_name
+            $number = '(?:0|[1-9][0-9]*)'
+            if ($release.draft -ne $false -or $release.prerelease -ne $false -or !$release.published_at -or
+                $tag -cnotmatch "^v$number\.$number\.$number\z" -or
+                $release.html_url -cne "https://github.com/Hunlongyu/mt/releases/tag/$tag") {
+              throw '上一版来源或正式标签无效'
+            }
+            $assets = @($release.assets | Where-Object name -CEQ 'mt.exe')
+            $asset = $assets[0]
+            $url = "https://github.com/Hunlongyu/mt/releases/download/$tag/mt.exe"
+            if ($assets.Count -ne 1 -or $asset.state -cne 'uploaded' -or $asset.browser_download_url -cne $url -or
+                $asset.size -lt 1 -or $asset.size -gt 128MB -or $asset.digest -cnotmatch '^sha256:[a-f0-9]{64}\z') {
+              throw '上一版 mt.exe 缺失或无有效的 GitHub 摘要'
+            }
+            $path = Join-Path $env:RUNNER_TEMP 'mt-previous.exe'
+            curl.exe --disable --fail --silent --show-error --location --proto '=https' --proto-redir '=https' `
+              --max-filesize $asset.size --max-time 180 --output $path $url
+            if ($LASTEXITCODE -ne 0 -or (Get-Item -LiteralPath $path).Length -ne $asset.size) {
+              throw '上一版程序下载失败或大小不符'
+            }
+            # The generator verifies the SHA-256 of the exact bytes passed to NSH.
+            return $tag.Substring(1), $path, $asset.digest.Substring(7)
+          }
+          $previous = @()
+          try {
+            $previous = @(Get-PreviousRelease)
+          } catch {
+            Write-Warning "$($_.Exception.Message)，仅提供完整程序"
+          }
+          $env:GH_TOKEN = $null
+          cargo run --locked --example update_manifest -- dist @previous
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: 生成发布文件校验清单
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -LiteralPath dist -File | Sort-Object Name
+          Get-FileHash -LiteralPath $files.FullName -Algorithm SHA256 | ForEach-Object {
+            "$($_.Hash.ToLowerInvariant())  $(Split-Path -Leaf $_.Path)"
+          } | Set-Content -LiteralPath dist/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mt-windows-x64
-          path: dist/*
+          path: |
+            dist/mt.exe
+            dist/*.zip
+            dist/latest.json
+            dist/mt.exe.zst
+            dist/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 14
-      - name: 保存测试日志
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: test-results
-          path: |
-            out/build/win-static-release/test-results/*
-            out/update-evidence/*
-            out/native-evidence/*
-          if-no-files-found: ignore
 
   release:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -113,8 +135,25 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          (cd dist && sha256sum --check --strict SHA256SUMS.txt)
+          git fetch --no-tags origin "refs/tags/$RELEASE_TAG"
+          test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$(git rev-parse HEAD)"
           flags=(--verify-tag --title "MT $RELEASE_TAG")
           notes="docs/releases/$RELEASE_TAG.md"
           if [[ -f "$notes" ]]; then flags+=(--notes-file "$notes"); else flags+=(--generate-notes); fi
-          if [[ "$RELEASE_TAG" == *-* ]]; then flags+=(--prerelease --latest=false); fi
+          if [[ "$RELEASE_TAG" == *-* ]]; then
+            test ! -e dist/latest.json
+            test ! -e dist/mt.exe.zst
+            flags+=(--prerelease --latest=false)
+          else
+            test -s dist/latest.json
+            # A late or retried build of an older tag must not displace the newest release.
+            published=$(gh api --hostname github.com --paginate repos/Hunlongyu/mt/releases \
+              --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name')
+            highest=$(printf '%s\n' "$published" "$RELEASE_TAG" \
+              | grep -E '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' \
+              | sort -V | tail -1)
+            if [[ "$highest" == "$RELEASE_TAG" ]]; then flags+=(--latest); else flags+=(--latest=false); fi
+          fi
+          # Upload all files together so gh stages them on a draft before making it public.
           gh release create "$RELEASE_TAG" dist/* "${flags[@]}"

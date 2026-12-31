@@ -1,21 +1,44 @@
-# 第三方组件声明
+# 第三方组件
 
-MT 自有源码使用 MIT 许可证。以下组件保留原许可。
+MT 自有代码使用 [MIT](LICENSE)。原生依赖的精确版本、来源和校验和见 [Cargo.lock](Cargo.lock)，可通过 `cargo metadata --locked --format-version 1` 查看各包声明。
 
-| 组件 | 固定来源 | 许可 / 用途 |
+[Windows x64 依赖许可清单](resources/licenses/cargo-runtime.txt)列出该目标的直接和间接运行依赖、选用的许可及版权声明。发布压缩包在 `resources/licenses` 下保留这些文件。
+
+## 原生程序
+
+| 组件 | 版本与来源 | 许可 |
 | --- | --- | --- |
-| Qt Base、Qt SVG | Qt 6.11.2，官方源码归档与 SHA-256 见 `scripts/dependencies.json` | LGPL-3.0；部分文件另有宽松许可；Core、Gui、Widgets、Sql、Svg、Network、Windows 插件和 Schannel TLS |
-| Qt 中文翻译 | Qt 6.11.2 `qtbase_zh_CN.qm`，上游 qttranslations | 依上游文件许可；源翻译和许可随重建材料提供 |
-| Lucide | lucide-static 0.460.0 | ISC；`resources/icons/lucide/LICENSE.txt` |
-| WIL | microsoft/wil，`a1c0cbe1d7065aef6333399d3e25608eacdffc0f` | MIT；Windows 句柄与 COM 的 RAII |
-| Qt 内置第三方代码 | 随固定 Qt 源码提供 | SQLite、zlib、PCRE2、FreeType、HarfBuzz、libpng、libjpeg 等；版权与许可保留在对应源码目录 |
+| NSH 窗口、视图与基础控件 | [nsh-platform-windows、nsh-core、nsh-base 0.12.0](https://github.com/longbridge/nsh) | [Apache-2.0](resources/licenses/Apache-2.0.txt) |
+| 更新清单、摘要校验与差分补丁 | [nsh-updater 0.12.0](https://github.com/longbridge/nsh)、[semver 1.0.28](https://github.com/dtolnay/semver) | [Apache-2.0](resources/licenses/Apache-2.0.txt) |
+| 补丁压缩 | [Zstandard 1.6.0](https://github.com/facebook/zstd) | [BSD-3-Clause](resources/licenses/zstd.txt) |
+| 图像内嵌编码 | [base64 0.23.1](https://github.com/marshallpierce/rust-base64) | [Apache-2.0](resources/licenses/Apache-2.0.txt) 或 MIT |
+| 剪贴板图像、启动图标解码与 PNG 编码 | [image 0.25.10](https://github.com/image-rs/image) | [Apache-2.0](resources/licenses/Apache-2.0.txt) 或 MIT |
+| 启动项和分类的拼音检索 | [pinyin 0.11.0](https://github.com/mozillazg/rust-pinyin) | [MIT](resources/licenses/pinyin.txt) |
+| 剪贴板本地时间 | [chrono 0.4.46](https://github.com/chronotope/chrono) | [Apache-2.0](resources/licenses/Apache-2.0.txt) 或 MIT |
+| 剪贴板记录去重 | [blake3 1.8.9](https://github.com/BLAKE3-team/BLAKE3) | CC0-1.0、[Apache-2.0](resources/licenses/Apache-2.0.txt) 或 Apache-2.0 WITH LLVM-exception |
+| 剪贴板历史存储 | [rusqlite 0.37.0、libsqlite3-sys 0.35.0](https://github.com/rusqlite/rusqlite) | [MIT](resources/licenses/rusqlite.txt) |
+| 剪贴板内容加密与密钥清理 | [aes-gcm 0.10.3](https://crates.io/crates/aes-gcm/0.10.3)、[zeroize 1.9.2](https://crates.io/crates/zeroize/1.9.2) | [Apache-2.0](resources/licenses/Apache-2.0.txt) 或 MIT |
+| 内置数据库引擎 | [SQLite 3.50.2](https://www.sqlite.org/)，由 libsqlite3-sys 随附 | [公有领域](https://www.sqlite.org/copyright.html) |
+| 配置写入和加密备份的临时文件 | [tempfile 3.27.0](https://github.com/Stebalien/tempfile) | [Apache-2.0](resources/licenses/Apache-2.0.txt) 或 MIT |
+| 配置序列化 | [serde 1.0.230](https://github.com/serde-rs/serde)、[serde_json 1.0.157](https://github.com/serde-rs/json) | [Apache-2.0](resources/licenses/Apache-2.0.txt) 或 MIT |
+| 剪贴板链接解析 | [url 2.5.9](https://github.com/servo/rust-url) | [Apache-2.0](resources/licenses/Apache-2.0.txt) 或 MIT |
+| 光标查询、剪贴板工作线程通信与超时 | [tokio 1.55.1](https://github.com/tokio-rs/tokio) | [MIT](resources/licenses/tokio.txt) |
+| Windows 剪贴板、辅助功能、窗口、输入与绘图 | [windows、windows-core 0.62.2、windows-numerics 0.3.1、windows-sys 0.61.2](https://github.com/microsoft/windows-rs) | [Apache-2.0](resources/licenses/Apache-2.0.txt) 或 MIT |
+| Windows 资源编译 | [winresource 0.1.34](https://github.com/BenjaminRi/winresource) | [MIT](resources/licenses/winresource.txt) |
+| 功能图标，原型共用 | [lucide-static 0.460.0](https://www.npmjs.com/package/lucide-static/v/0.460.0) | [ISC 及上游版权声明](resources/icons/lucide/LICENSE.txt) |
 
-本程序静态链接 LGPL 版本 Qt。可以修改 Qt、重新编译或重新链接 MT，并运行生成的 EXE；不限制为调试这些修改所需的逆向工程。没有签名验证阻止运行用户重建的版本。自动更新校验仅用于官方 Release 下载，可关闭自动检查。
+## 独立 HTML 原型、测试及文件类型图标
 
-CI 的静态 SDK 来自 [yuanpeirong/buildQt · Qt6.11.2_rev0](https://github.com/yuanpeirong/buildQt/releases/tag/Qt6.11.2_rev0) 的 MSVC 2022 x64 RP 包，以固定 SHA-256 校验。项目没有复制上游构建脚本；Qt 库仍按其自身许可使用。SDK 中的 Qt Tools 只用于构建，不作为运行依赖分发。
+- [应用图标](prototypes/assets/apps/)摘自 [Gil Barbara 的 SVG Logos](https://github.com/gilbarbara/logos)，通过 `@iconify-json/logos@1.2.21` 提取。图标集声明为 CC0-1.0，品牌标识归各自权利人，仅用于识别样例启动项。
+- [桌面背景](prototypes/assets/mist.jpg)来自 Alessio Soggetti 的[意大利阿尔卑斯山](https://unsplash.com/photos/mountains-covered-with-fogs-gdE-5Oui1Y0)。[图片记录](prototypes/assets/sunrise.jpg)来自 Justin Luebke 的[多洛米蒂山日出](https://unsplash.com/photos/sunrise-behind-the-mountain-nMdaUdsswl4)。两张照片均按 [Unsplash License](https://unsplash.com/license) 使用。
+- [旅行手记长图](prototypes/assets/itinerary.jpg)是使用上述两张样片排版的虚构行程示例。
 
-每次 Release 提供 `source-with-dependencies.zip`，包含该版本 MT 源码、使用的 Qt 源码归档、WIL 源码、许可证和构建脚本。按 `docs/releasing.md` 重建，不要求购买 Qt 商业许可。LGPL-3.0 和 GPL-3.0 文本位于 `resources/licenses/`，应用“关于 MT”也提供许可入口。
+## 资源 SHA-256
 
-便携包的 `licenses/qt/` 附带对应 Qt 源码中的许可、版权和第三方声明文件；其中也可能包含未启用组件的声明，不表示它们全部链接进 MT。
-
-官方参考：[Qt 开源许可义务](https://www.qt.io/development/open-source-lgpl-obligations)、[Qt 6.11 许可](https://doc.qt.io/qt-6.11/licensing.html)。
+| 来源文件 | SHA-256 |
+| --- | --- |
+| lucide-static-0.460.0.tgz | `24ec818481591e6795c48cd5d8466d1632c02050aa317801c207f91de9747ae4` |
+| logos-1.2.21.tgz | `d4ba118bf759f999e7c83daeddeef6feb8d25d9fcbe915151ad9491e637a0300` |
+| mist.jpg | `d81eaf15beca6dcf255a98313a30cf883f1286cc98b90246994989f716e6f805` |
+| sunrise.jpg | `1707ee555deb06b86954af0c3e9ae4529bd469d58c4169c06d58d378b24a7f24` |
+| itinerary.jpg | `61af1be68c0a3d57eb275e73c4bcb223a2f5e333ca882d91970a247c01d842db` |

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; object-src 'none'; connect-src 'none'; style-src 'self' file: 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>MT</title>
+  <link rel="icon" href="../resources/logo.ico">
+  <link rel="stylesheet" href="desktop.css">
+  <link rel="stylesheet" href="settings.css">
+  <script defer src="icons.js"></script>
+  <script defer src="desktop.js"></script>
+  <script defer src="settings.js"></script>
+  <script defer src="clipboard.js"></script>
+  <script defer src="launcher.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <!-- Only the one-pixel rim contributes to the glow. -->
+    <filter id="edge-glow" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="erode" radius="1" result="inside"/>
+      <feComposite in="SourceAlpha" in2="inside" operator="out" result="rim"/>
+      <!-- Saturated complement, with theme colors at the black and white endpoints. -->
+      <feColorMatrix in="SourceGraphic" values="-2 .5 .5 0 1  .5 -2 .5 0 1  .5 .5 -2 0 1  0 0 0 1 0" result="inverse"/>
+      <feColorMatrix in="inverse" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  8 8 8 0 -20" result="dark"/>
+      <feFlood style="flood-color:var(--cyan)"/>
+      <feComposite in2="dark" operator="in" result="cyan"/>
+      <feColorMatrix in="inverse" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -8 -8 -8 0 4" result="light"/>
+      <feFlood style="flood-color:var(--accent)"/>
+      <feComposite in2="light" operator="in" result="blue"/>
+      <feMerge>
+        <feMergeNode in="inverse"/>
+        <feMergeNode in="cyan"/>
+        <feMergeNode in="blue"/>
+      </feMerge>
+      <feComposite in2="rim" operator="in"/>
+      <feGaussianBlur stdDeviation="4"/>
+      <feComponentTransfer><feFuncA type="linear" slope="6"/></feComponentTransfer>
+    </filter>
+  </svg>
+  <main id="desktop">
+    <section id="clipboard" class="window" aria-label="剪贴板" aria-keyshortcuts="Control+f /" tabindex="-1">
+      <div id="history" aria-label="历史记录"></div>
+      <footer class="bar">
+        <div id="filters" class="tabs" role="group" aria-label="筛选历史记录"></div>
+        <div class="search" id="clip-search" hidden>
+          <input type="search" aria-label="搜索历史内容" placeholder="搜索历史内容" autocomplete="off">
+        </div>
+      </footer>
+    </section>
+    <section id="launcher" class="window" aria-label="启动面板" aria-keyshortcuts="Control+f" tabindex="-1">
+      <div class="grid-viewport"><div id="grid" aria-label="启动项"></div></div>
+      <footer class="bar">
+        <nav id="categories" class="tabs" aria-label="启动项分类"></nav>
+      </footer>
+    </section>
+  </main>
+  <aside id="preview" class="popup" aria-label="剪贴板预览" hidden>
+    <header class="clip-meta"><span></span><span class="percent"></span></header>
+    <div class="body" tabindex="-1"></div>
+  </aside>
+  <aside id="app-search" class="popup" hidden>
+    <div class="search"><input type="search" aria-label="搜索所有分类" placeholder="搜索所有分类" autocomplete="off"></div>
+    <div id="results"></div>
+  </aside>
+  <div id="menu" class="popup" role="menu" hidden></div>
+  <nav id="tray" aria-label="MT" hidden></nav>
+  <dialog id="editor"></dialog>
+  <dialog id="settings" aria-label="设置 - MT"></dialog>
+</body>
+</html>

@@ -1,0 +1,1327 @@
+MT · Windows x64 第三方依赖许可
+================================
+
+本清单依据 Cargo.lock，列出 x86_64-pc-windows-msvc 目标的 Cargo 普通依赖，
+共 278 个第三方包及版本。多重许可可择一时，下表列出本次采用的许可。
+方括号编号指向下方的许可原文与补充声明。相同条款合并展示，各组件的版权声明分别保留。
+Apache-2.0 全文见同目录 Apache-2.0.txt，其他单列的许可文件也位于同一目录。
+原始包的来源与校验值见 Cargo.lock。
+
+组件与版本                       许可与声明
+------------------------------------------------------------------------
+adler2 v2.0.1                     Apache-2.0
+aead v0.5.2                       Apache-2.0
+aes v0.8.4                        Apache-2.0
+aes-gcm v0.10.3                   Apache-2.0
+aho-corasick v1.1.5               MIT  [01]
+alloc-no-stdlib v3.0.0            BSD-3-Clause  [05]
+ambient-authority v0.0.2          Apache-2.0  [29]
+annotate-snippets v0.12.18        Apache-2.0  [17]
+anstyle v1.0.15                   Apache-2.0
+arc-swap v1.9.5                   Apache-2.0
+arraydeque v0.5.1                 MIT  [01]
+arrayref v0.3.9                   BSD-2-Clause  [03]
+arrayvec v0.7.9                   Apache-2.0
+base62 v2.3.0                     MIT  [01]
+base64 v0.22.1                    Apache-2.0
+base64 v0.23.1                    Apache-2.0
+bitflags v1.3.2                   Apache-2.0
+bitflags v2.13.2                  Apache-2.0
+blake3 v1.8.9                     Apache-2.0
+block-buffer v0.12.3              Apache-2.0
+brotli-decompressor v6.4.2        BSD-3-Clause  [05]
+bstr v1.14.0                      Apache-2.0
+bumpalo v3.20.4                   Apache-2.0
+bytemuck v1.25.2                  Apache-2.0
+bytemuck_derive v1.12.1           Apache-2.0
+byteorder-lite v0.1.0             MIT  [01]
+bytes v1.12.2                     MIT  [01]
+cap-primitives v4.0.3             Apache-2.0  [30]
+cap-std v4.0.3                    Apache-2.0  [31]
+cfg-if v1.0.5                     Apache-2.0
+chrono v0.4.46                    Apache-2.0
+cipher v0.4.4                     Apache-2.0
+color_quant v1.1.0                MIT  [01]
+const-oid v0.10.3                 Apache-2.0
+constant_time_eq v0.6.2           Apache-2.0
+core_detect v1.0.0                Apache-2.0
+cpufeatures v0.2.17               Apache-2.0
+cpufeatures v0.3.2                Apache-2.0
+crc32fast v1.5.6                  Apache-2.0
+crossbeam-channel v0.5.17         Apache-2.0  [06]
+crossbeam-deque v0.8.8            Apache-2.0
+crossbeam-epoch v0.9.21           Apache-2.0
+crossbeam-utils v0.8.23           Apache-2.0
+crypto-common v0.1.7              Apache-2.0
+crypto-common v0.2.2              Apache-2.0
+ctr v0.9.2                        Apache-2.0
+curve25519-dalek v5.1.1           BSD-3-Clause  [05]
+curve25519-dalek-derive v0.1.1    Apache-2.0
+data-url v0.3.2                   Apache-2.0
+digest v0.11.3                    Apache-2.0
+displaydoc v0.2.7                 Apache-2.0
+ed25519 v3.0.0                    Apache-2.0  [18]
+ed25519-dalek v3.0.0              BSD-3-Clause  [05]
+either v1.19.0                    Apache-2.0
+encoding_rs v0.8.44               Apache-2.0 AND BSD-3-Clause  [05] [32]
+encoding_rs_io v0.1.8             Apache-2.0
+env_filter v2.1.0                 Apache-2.0  [17]
+equivalent v1.0.3                 Apache-2.0
+fallible-iterator v0.3.0          Apache-2.0
+fallible-streaming-iterator v0.1.9 Apache-2.0
+fastrand v2.5.0                   Apache-2.0
+fdeflate v0.3.7                   Apache-2.0
+fearless_simd v1.4.0              Apache-2.0
+filetime v0.2.30                  Apache-2.0
+filtra v0.1.1                     Apache-2.0
+filtra_core v0.1.1                Apache-2.0
+filtra_kernels v0.1.1             Apache-2.0
+filtra_types v0.1.1               Apache-2.0
+flate2 v1.2.0                     Apache-2.0
+float-cmp v0.9.0                  MIT  [01]
+foldhash v0.1.5                   Zlib  [10]
+foldhash v0.2.0                   Zlib  [10]
+font-types v0.12.7                Apache-2.0  [19]
+fontdb v0.24.0                    MIT  [01]
+form_urlencoded v1.2.3            Apache-2.0
+fs-set-times v0.20.4              Apache-2.0  [33]
+futf v0.1.5                       Apache-2.0
+generic-array v0.14.7             MIT  [01]
+getrandom v0.3.4                  Apache-2.0
+getrandom v0.4.4                  Apache-2.0
+ghash v0.5.1                      Apache-2.0
+gif v0.14.2                       Apache-2.0
+glob v0.3.4                       Apache-2.0
+globset v0.4.22                   MIT  [01]
+globwalk v0.8.1                   MIT  [01]
+granit-parser v1.3.0              Apache-2.0  [15] [20] [21]
+harfrust v0.16.2                  MIT  [01] [08]
+hashbrown v0.15.5                 Apache-2.0
+hashbrown v0.17.2                 Apache-2.0
+hashlink v0.10.0                  Apache-2.0
+html5ever v0.27.0                 Apache-2.0
+httpdate v1.0.4                   Apache-2.0
+hybrid-array v0.4.16              Apache-2.0
+icu_collections v2.4.0            Unicode-3.0  [09]
+icu_locale_core v2.4.0            Unicode-3.0  [09]
+icu_normalizer v2.4.0             Unicode-3.0  [09]
+icu_normalizer_data v2.4.0        Unicode-3.0  [09]
+icu_properties v2.4.0             Unicode-3.0  [09]
+icu_properties_data v2.4.0        Unicode-3.0  [09]
+icu_provider v2.4.0               Unicode-3.0  [09]
+idna v1.1.0                       Apache-2.0
+idna_adapter v1.2.2               Apache-2.0
+ignore v0.4.35                    MIT  [01]
+image v0.25.10                    Apache-2.0
+image-webp v0.2.5                 Apache-2.0
+imagesize v0.15.0                 MIT  [01]
+indexmap v2.15.0                  Apache-2.0
+inout v0.1.4                      Apache-2.0
+io-extras v0.19.1                 Apache-2.0  [34]
+io-lifetimes v2.0.4               Apache-2.0  [35]
+io-lifetimes v3.0.2               Apache-2.0  [35]
+ipnet v2.12.3                     Apache-2.0  [22]
+itertools v0.11.0                 Apache-2.0
+itoa v1.0.19                      Apache-2.0
+kurbo v0.13.2                     Apache-2.0
+libc v0.2.192                     Apache-2.0
+libsqlite3-sys v0.35.0            MIT  rusqlite.txt
+litemap v0.8.3                    Unicode-3.0  [09]
+lock_api v0.4.14                  Apache-2.0
+log v0.4.35                       Apache-2.0
+mac v0.1.1                        Apache-2.0
+markdown v1.0.0                   MIT  [02]
+markup5ever v0.12.1               Apache-2.0
+markup5ever_rcdom v0.3.0          Apache-2.0
+maybe-owned v0.3.4                Apache-2.0  [23]
+memchr v2.8.4                     MIT  [01]
+memmap2 v0.9.12                   Apache-2.0  [24]
+miniz_oxide v0.8.9                Apache-2.0
+miniz_oxide v0.9.1                Apache-2.0
+mio v1.2.6                        MIT  [01]
+moxcms v0.8.2                     Apache-2.0  [25]
+multiversion_no_op v1.0.0         Apache-2.0  [36]
+new_debug_unreachable v1.0.6      MIT  [01]
+nohash-hasher v0.2.0              Apache-2.0
+normpath v1.5.2                   Apache-2.0  [37]
+nsh-base v0.12.0                  Apache-2.0
+nsh-core v0.12.0                  Apache-2.0
+nsh-engine v0.12.0                Apache-2.0
+nsh-macros v0.12.0                Apache-2.0
+nsh-package v0.12.0               Apache-2.0
+nsh-platform-windows v0.12.0      Apache-2.0
+nsh-updater v0.12.0               Apache-2.0
+num-traits v0.2.19                Apache-2.0
+once_cell v1.21.4                 Apache-2.0
+opaque-debug v0.3.1               Apache-2.0
+ordered-float v5.5.1              MIT  [01]
+parking_lot v0.12.5               Apache-2.0
+parking_lot_core v0.9.12          Apache-2.0
+percent-encoding v2.3.2           Apache-2.0
+phf v0.11.3                       MIT  [01]
+phf_shared v0.11.3                MIT  [01]
+pico-args v0.5.0                  MIT  [01]
+pin-project-lite v0.2.19          Apache-2.0
+pinyin v0.11.0                    MIT  pinyin.txt
+png v0.18.1                       Apache-2.0
+polycool v0.4.0                   Apache-2.0
+polyval v0.6.2                    Apache-2.0
+potential_utf v0.1.6              Unicode-3.0  [09]
+precomputed-hash v0.1.1           MIT  [01]
+proc-macro2 v1.0.113              Apache-2.0
+pxfm v0.2.5                       Apache-2.0  [25]
+quick-error v2.0.1                Apache-2.0
+quote v1.0.47                     Apache-2.0
+read-fonts v0.47.0                Apache-2.0  [19]
+regex v1.13.2                     Apache-2.0
+regex-automata v0.4.19            Apache-2.0
+regex-syntax v0.8.12              Apache-2.0  [12]
+resvg v0.51.0                     Apache-2.0
+rgb v0.8.53                       MIT  [01]
+roxmltree v0.21.3                 Apache-2.0
+rusqlite v0.37.0                  MIT  rusqlite.txt
+rust-i18n v4.2.4                  MIT  [01]
+rust-i18n-macro v4.2.4            MIT  [01]
+rust-i18n-support v4.2.4          MIT  [01]
+rustc-hash v2.1.5                 Apache-2.0
+rustversion v1.0.23               Apache-2.0
+same-file v1.0.6                  MIT  [01]
+scopeguard v1.2.0                 Apache-2.0
+semver v1.0.28                    Apache-2.0
+serde v1.0.230                    Apache-2.0
+serde-saphyr v1.3.0               Apache-2.0
+serde_core v1.0.230               Apache-2.0
+serde_derive v1.0.230             Apache-2.0
+serde_json v1.0.157               Apache-2.0
+serde_spanned v0.6.9              Apache-2.0
+sha2 v0.11.3                      Apache-2.0
+signature v3.0.0                  Apache-2.0
+simd-adler32 v0.3.10              MIT  [01]
+simdutf8 v0.1.5                   Apache-2.0
+simplecss v0.2.2                  Apache-2.0
+siphasher v1.0.6                  Apache-2.0
+skrifa v0.50.0                    Apache-2.0  [19]
+slotmap v1.1.1                    Zlib  [10]
+smallvec v1.16.7                  Apache-2.0
+socket2 v0.6.7                    Apache-2.0
+stable_deref_trait v1.2.1         Apache-2.0
+strict-num v0.1.1                 MIT  [01]
+string_cache v0.8.9               Apache-2.0
+subtle v2.6.1                     BSD-3-Clause  [05]
+svgtypes v0.16.2                  Apache-2.0
+syn v2.0.119                      Apache-2.0
+syn v3.0.12                       Apache-2.0
+synstructure v0.14.0              MIT  [01]
+taffy v0.17.0                     MIT  [01]
+tar v0.4.47                       Apache-2.0
+tempfile v3.27.0                  Apache-2.0
+tendril v0.4.3                    Apache-2.0
+thiserror v2.0.27                 Apache-2.0
+thiserror-impl v2.0.27            Apache-2.0
+tiny-skia v0.12.0                 BSD-3-Clause  [07]
+tiny-skia-path v0.12.0            BSD-3-Clause  [07]
+tinystr v0.8.5                    Unicode-3.0  [09]
+tinyvec v1.13.3                   Apache-2.0
+tokio v1.55.1                     MIT  tokio.txt
+tokio-macros v2.7.2               MIT  [01]
+toml v0.8.23                      Apache-2.0
+toml_datetime v0.6.11             Apache-2.0
+toml_edit v0.22.27                Apache-2.0
+toml_write v0.1.2                 Apache-2.0
+triomphe v0.1.17                  Apache-2.0
+typed-path v0.13.0                Apache-2.0
+typenum v1.20.1                   Apache-2.0  [26]
+unicode-bidi v0.3.18              Apache-2.0  [38]
+unicode-id v0.3.7                 Apache-2.0  [39]
+unicode-ident v1.0.27             Apache-2.0 AND Unicode-3.0  [08]
+unicode-linebreak v0.1.5          Apache-2.0
+unicode-properties v0.1.5         Apache-2.0 AND Unicode-3.0  [08] [39]
+unicode-script v0.5.9             Apache-2.0  [27]
+unicode-segmentation v1.14.0      Apache-2.0  [39]
+unicode-vo v0.1.0                 Apache-2.0
+unicode-width v0.2.3              Apache-2.0  [39]
+universal-hash v0.5.1             Apache-2.0
+url v2.5.9                        Apache-2.0
+usvg v0.51.0                      Apache-2.0
+utf-8 v0.7.6                      Apache-2.0
+utf8_iter v1.1.0                  Apache-2.0  [40]
+utf_types v1.0.0                  Apache-2.0  [41]
+walkdir v2.5.1                    MIT  [01]
+weezl v0.1.12                     Apache-2.0
+winapi-util v0.1.11               MIT  [01]
+windows v0.62.2                   Apache-2.0  [28]
+windows-collections v0.3.2        Apache-2.0  [28]
+windows-core v0.62.2              Apache-2.0  [28]
+windows-future v0.3.2             Apache-2.0  [28]
+windows-implement v0.60.2         Apache-2.0  [28]
+windows-interface v0.59.3         Apache-2.0  [28]
+windows-link v0.101.0             Apache-2.0  [28]
+windows-link v0.2.1               Apache-2.0  [28]
+windows-numerics v0.3.1           Apache-2.0  [28]
+windows-result v0.4.1             Apache-2.0  [28]
+windows-strings v0.5.1            Apache-2.0  [28]
+windows-sys v0.101.0              Apache-2.0  [28]
+windows-sys v0.61.2               Apache-2.0  [28]
+windows-threading v0.2.1          Apache-2.0  [28]
+winnow v0.7.15                    MIT  [01]
+winx v0.36.5                      Apache-2.0 WITH LLVM-exception  [11]
+writeable v0.6.4                  Unicode-3.0  [09]
+wuff v0.2.10                      MIT  [01] [13] [14]
+xml5ever v0.18.1                  Apache-2.0
+xmlwriter v0.1.0                  MIT  [01]
+yoke v0.8.4                       Unicode-3.0  [09]
+yoke-derive v0.8.4                Unicode-3.0  [09]
+zerofrom v0.1.8                   Unicode-3.0  [09]
+zerofrom-derive v0.1.8            Unicode-3.0  [09]
+zeroize v1.9.2                    Apache-2.0
+zeroize_derive v1.5.0             Apache-2.0
+zerotrie v0.2.5                   Unicode-3.0  [09]
+zerovec v0.11.9                   Unicode-3.0  [09]
+zerovec-derive v0.11.7            Unicode-3.0  [09]
+zip v9.10.1                       MIT  [01]
+zlib-rs v0.6.10                   Zlib  [10]
+zmij v1.0.23                      MIT  [01]
+zopfli v0.8.4                     Apache-2.0
+zstd v0.14.6                      BSD-3-Clause  [05]
+zstd-safe v8.5.0                  BSD-3-Clause  [05]
+zstd-sys v2.2.1+zstd.1.6.0        BSD-3-Clause AND BSD-2-Clause  [04] [05] [16] zstd.txt
+zune-core v0.5.6                  Apache-2.0
+zune-jpeg v0.5.19                 Apache-2.0
+
+许可来源补充
+------------------------------------------------------------------------
+rust-i18n-macro 和 rust-i18n-support 使用同一提交的 rust-i18n 根目录许可。
+以下两项采用上游对应提交的许可原文。
+taffy v0.17.0   https://github.com/DioxusLabs/taffy/blob/c74da34971bf2dceb597dedb937e7dbbf83a96dc/LICENSE
+wuff v0.2.10   https://github.com/nicoburns/wuff/blob/0bb77cb3448100b8f560abf796014c8b85d75e23/LICENSE
+
+========================================================================
+[01] MIT
+
+aho-corasick v1.1.5, byteorder-lite v0.1.0, globset v0.4.22, ignore v0.4.35,
+memchr v2.8.4, walkdir v2.5.1
+Copyright (c) 2015 Andrew Gallant
+
+arraydeque v0.5.1
+Copyright (c) 2018 Andy Lok <andylokandy@hotmail.com>
+
+base62 v2.3.0
+Copyright (c) 2015 François Bernier
+
+bytes v1.12.2
+Copyright (c) 2018 Carl Lerche
+
+color_quant v1.1.0
+Copyright (c) 2016 PistonDevelopers
+
+float-cmp v0.9.0
+Copyright (c) 2014-2020 Optimal Computing (NZ) Ltd
+
+fontdb v0.24.0
+Copyright (c) 2020 Yevhenii Reizner
+
+generic-array v0.14.7
+Copyright (c) 2015 Bartłomiej Kamiński
+
+globwalk v0.8.1
+Copyright (c) 2017 Gilad Naaman
+
+harfrust v0.16.2
+Copyright (c) HarfBuzz developers
+Copyright (c) 2020 Yevhenii Reizner
+
+imagesize v0.15.0
+Copyright (c) 2017 Maiddog
+
+mio v1.2.6
+Copyright (c) 2014 Carl Lerche and other MIO contributors
+
+new_debug_unreachable v1.0.6, ordered-float v5.5.1
+Copyright (c) 2015 Jonathan Reem
+
+phf v0.11.3, phf_shared v0.11.3
+Copyright (c) 2014-2022 Steven Fackler, Yuki Okushi
+
+pico-args v0.5.0
+Copyright (c) 2019 Yevhenii Reizner
+
+precomputed-hash v0.1.1
+Copyright (c) 2017 Emilio Cobos Álvarez
+
+rgb v0.8.53
+Copyright (c) 2019 Kornel
+
+rust-i18n v4.2.4, rust-i18n-macro v4.2.4, rust-i18n-support v4.2.4
+Copyright (c) 2021 Longbridge
+
+same-file v1.0.6, winapi-util v0.1.11
+Copyright (c) 2017 Andrew Gallant
+
+simd-adler32 v0.3.10
+Copyright (c) [2021] [Marvin Countryman]
+
+strict-num v0.1.1
+Copyright (c) 2022 Yevhenii Reizner
+
+synstructure v0.14.0
+Copyright 2016 Nika Layzell
+
+taffy v0.17.0
+Copyright (c) 2018 Visly Inc.
+Copyright (c) 2026 Taffy Authors
+
+tokio-macros v2.7.2
+Copyright (c) 2019 Yoshua Wuyts
+Copyright (c) Tokio Contributors
+
+winnow v0.7.15, zmij v1.0.23
+
+wuff v0.2.10
+Copyright (c) 2013-2017 by the WOFF2 Authors.
+Copyright (c) 2025 by Nico Burns.
+
+xmlwriter v0.1.0
+Copyright (c) 2019 Reizner Evgeniy
+
+zip v9.10.1
+Copyright (c) 2014 Mathijs van de Nes
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+========================================================================
+[02] MIT
+
+markdown v1.0.0
+Copyright (c) 2022 Titus Wormer <tituswormer@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+========================================================================
+[03] BSD-2-Clause
+
+arrayref v0.3.9
+
+Copyright (c) 2015 David Roundy <roundyd@physics.oregonstate.edu>
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the
+   distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+========================================================================
+[04] BSD-2-Clause
+
+zstd-sys v2.2.1+zstd.1.6.0
+
+The decoders for legacy formats, in zstd/lib/legacy/, include code under the
+2-clause BSD license:
+
+BSD 2-Clause License
+
+Copyright (C) 2013-2016, Yann Collet.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+    * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+========================================================================
+[05] BSD-3-Clause
+
+alloc-no-stdlib v3.0.0, brotli-decompressor v6.4.2
+Copyright (c) 2016 Dropbox, Inc.
+All rights reserved.
+
+curve25519-dalek v5.1.1
+Copyright (c) 2016-2021 isis agora lovecruft. All rights reserved.
+Copyright (c) 2016-2021 Henry de Valence. All rights reserved.
+Copyright (c) 2022-2026 Tony Arcieri. All rights reserved.
+Copyright (c) 2022-2026 Michael Rosenberg. All rights reserved.
+Copyright (c) 2025-2026 The Beneficial AI Foundation. All rights reserved.
+
+ed25519-dalek v3.0.0
+Copyright (c) 2017-2019 isis agora lovecruft. All rights reserved.
+
+encoding_rs v0.8.44
+Copyright © WHATWG (Apple, Google, Mozilla, Microsoft).
+
+subtle v2.6.1
+Copyright (c) 2016-2017 Isis Agora Lovecruft, Henry de Valence. All rights reserved.
+Copyright (c) 2016-2024 Isis Agora Lovecruft. All rights reserved.
+
+zstd v0.14.6, zstd-safe v8.5.0, zstd-sys v2.2.1+zstd.1.6.0
+BSD 3-Clause License
+
+Copyright (c) 2026, Alexandre Bury
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+========================================================================
+[06] BSD-3-Clause
+
+crossbeam-channel v0.5.17 (Go)
+The Go Programming Language
+https://golang.org/LICENSE
+
+Copyright (c) 2009 The Go Authors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google Inc. nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+========================================================================
+[07] BSD-3-Clause
+
+tiny-skia v0.12.0, tiny-skia-path v0.12.0
+Copyright (c) 2011 Google Inc. All rights reserved.
+Copyright (c) 2020 Yevhenii Reizner All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+  * Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+
+  * Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the
+    distribution.
+
+  * Neither the name of the copyright holder nor the names of its
+    contributors may be used to endorse or promote products derived
+    from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+========================================================================
+[08] Unicode-3.0
+
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+harfrust v0.16.2, unicode-properties v0.1.5
+Copyright © 1991-2026 Unicode, Inc.
+
+unicode-ident v1.0.27
+Copyright © 1991-2023 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+========================================================================
+[09] Unicode-3.0
+
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+icu_collections v2.4.0, icu_locale_core v2.4.0, icu_normalizer v2.4.0,
+icu_normalizer_data v2.4.0, icu_properties v2.4.0, icu_properties_data v2.4.0,
+icu_provider v2.4.0, litemap v0.8.3, potential_utf v0.1.6, tinystr v0.8.5,
+writeable v0.6.4, yoke v0.8.4, yoke-derive v0.8.4, zerofrom v0.1.8,
+zerofrom-derive v0.1.8, zerotrie v0.2.5, zerovec v0.11.9, zerovec-derive v0.11.7
+Copyright © 2020-2024 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+SPDX-License-Identifier: Unicode-3.0
+
+—
+
+Portions of ICU4X may have been adapted from ICU4C and/or ICU4J.
+ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation and others.
+
+========================================================================
+[10] Zlib
+
+foldhash v0.1.5, foldhash v0.2.0
+Copyright (c) 2024 Orson Peters
+
+slotmap v1.1.1
+Copyright (c) 2021 Orson Peters <orsonpeters@gmail.com>
+
+zlib-rs v0.6.10
+(C) 2024 Trifecta Tech Foundation
+
+This software is provided 'as-is', without any express or implied warranty. In
+no event will the authors be held liable for any damages arising from the use of
+this software.
+
+Permission is granted to anyone to use this software for any purpose, including
+commercial applications, and to alter it and redistribute it freely, subject to
+the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not claim
+    that you wrote the original software. If you use this software in a product,
+    an acknowledgment in the product documentation would be appreciated but is
+    not required.
+
+2. Altered source versions must be plainly marked as such, and must not be
+    misrepresented as being the original software.
+
+3. This notice may not be removed or altered from any source distribution.
+
+========================================================================
+[11] LLVM-exception
+
+winx v0.36.5
+
+--- LLVM Exceptions to the Apache 2.0 License ----
+
+As an exception, if, as a result of your compiling your source code, portions
+of this Software are embedded into an Object form of such source code, you
+may redistribute such embedded portions in such Object form without complying
+with the conditions of Sections 4(a), 4(b) and 4(d) of the License.
+
+In addition, if you combine or link compiled forms of this Software with
+software that is licensed under the GPLv2 ("Combined Software") and if a
+court of competent jurisdiction determines that the patent provision (Section
+3), the indemnity provision (Section 9) or other Section of the License
+conflicts with the conditions of the GPLv2, you may retroactively and
+prospectively choose to deem waived or otherwise exclude such Section(s) of
+the License, but only in their entirety and only with respect to the Combined
+Software.
+
+========================================================================
+[12] Unicode 数据声明
+
+regex-syntax v0.8.12
+
+UNICODE, INC. LICENSE AGREEMENT - DATA FILES AND SOFTWARE
+
+Unicode Data Files include all data files under the directories
+http://www.unicode.org/Public/, http://www.unicode.org/reports/,
+http://www.unicode.org/cldr/data/, http://source.icu-project.org/repos/icu/, and
+http://www.unicode.org/utility/trac/browser/.
+
+Unicode Data Files do not include PDF online code charts under the
+directory http://www.unicode.org/Public/.
+
+Software includes any source code published in the Unicode Standard
+or under the directories
+http://www.unicode.org/Public/, http://www.unicode.org/reports/,
+http://www.unicode.org/cldr/data/, http://source.icu-project.org/repos/icu/, and
+http://www.unicode.org/utility/trac/browser/.
+
+NOTICE TO USER: Carefully read the following legal agreement.
+BY DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING UNICODE INC.'S
+DATA FILES ("DATA FILES"), AND/OR SOFTWARE ("SOFTWARE"),
+YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT.
+IF YOU DO NOT AGREE, DO NOT DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE
+THE DATA FILES OR SOFTWARE.
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2018 Unicode, Inc. All rights reserved.
+Distributed under the Terms of Use in http://www.unicode.org/copyright.html.
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Unicode data files and any associated documentation
+(the "Data Files") or Unicode software and any associated documentation
+(the "Software") to deal in the Data Files or Software
+without restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, and/or sell copies of
+the Data Files or Software, and to permit persons to whom the Data Files
+or Software are furnished to do so, provided that either
+(a) this copyright and permission notice appear with all copies
+of the Data Files or Software, or
+(b) this copyright and permission notice appear in associated
+Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT OF THIRD PARTY RIGHTS.
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS
+NOTICE BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL
+DAMAGES, OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,
+DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THE DATA FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder
+shall not be used in advertising or otherwise to promote the sale,
+use or other dealings in these Data Files or Software without prior
+written authorization of the copyright holder.
+
+========================================================================
+[13] MIT 文件声明
+
+wuff v0.2.10 (src/table_tags.rs)
+
+Copyright 2014 Google Inc. All Rights Reserved.
+
+   Distributed under MIT license.
+   See file LICENSE for detail or copy at https://opensource.org/licenses/MIT
+
+========================================================================
+[14] MIT 文件声明
+
+wuff v0.2.10 (src/variable_length.rs)
+
+Copyright 2015 Google Inc. All Rights Reserved.
+
+   Distributed under MIT license.
+   See file LICENSE for detail or copy at https://opensource.org/licenses/MIT
+
+========================================================================
+[15] granit-parser 上游声明
+
+granit-parser v1.3.0
+
+Inherited license notices:
+
+Code up to and including commit `da52a68615f2ecdd6b7e4567019f280c433c1521` is licensed by Chen Yuheng under either of:
+  - [Apache License, Version 2.0](.licenses/ChenYuheng-Apache) (http://www.apache.org/licenses/LICENSE-2.0)
+  - [MIT License](.licenses/ChenYuheng-MIT) (http://opensource.org/licenses/MIT)
+
+Code modifications starting with commit `1d71a23b151dcc12b289d0f06d8207dd9c764216` (included) are licensed by Ethiraric under either of:
+  - [Apache License, Version 2.0](.licenses/Ethiraric-Apache) (http://www.apache.org/licenses/LICENSE-2.0)
+  - [MIT License](.licenses/Ethiraric-MIT) (http://opensource.org/licenses/MIT)
+
+granit-parser modification notice:
+
+Modifications after commit `825edf857426d034954523fed19599635cbb5043` are Copyright (c) 2026 Bourumir Wyngs and licensed under MIT OR Apache-2.0.
+
+Redistributions of this Work must include all inherited and new license notices, including the notices for Chen Yuheng, Ethiraric, and Bourumir Wyngs.
+
+========================================================================
+[16] Zstandard 绑定声明
+
+zstd-sys v2.2.1+zstd.1.6.0
+
+The auto-generated bindings are under the 3-clause BSD license:
+
+========================================================================
+[17] Apache-2.0 版权声明
+
+annotate-snippets v0.12.18, env_filter v2.1.0
+
+Copyright Individual contributors
+
+========================================================================
+[18] Apache-2.0 版权声明
+
+ed25519 v3.0.0
+
+Copyright 2018-2022 RustCrypto Developers
+
+========================================================================
+[19] Apache-2.0 版权声明
+
+font-types v0.12.7, read-fonts v0.47.0, skrifa v0.50.0
+
+Copyright 2019 Fontations Developers
+
+========================================================================
+[20] Apache-2.0 版权声明
+
+granit-parser v1.3.0
+
+Copyright (c) 2015 Chen Yuheng
+
+========================================================================
+[21] Apache-2.0 版权声明
+
+granit-parser v1.3.0
+
+Copyright (c) 2023 Ethiraric
+
+========================================================================
+[22] Apache-2.0 版权声明
+
+ipnet v2.12.3
+
+Copyright 2017 Juniper Networks, Inc.
+
+========================================================================
+[23] Apache-2.0 版权声明
+
+maybe-owned v0.3.4
+
+Copyright 2016 Philipp Korber
+
+========================================================================
+[24] Apache-2.0 版权声明
+
+memmap2 v0.9.12
+
+Copyright [2015] [Dan Burkert]
+
+========================================================================
+[25] Apache-2.0 版权声明
+
+moxcms v0.8.2, pxfm v0.2.5
+
+Copyright 2024 Radzivon Bartoshyk
+
+========================================================================
+[26] Apache-2.0 版权声明
+
+typenum v1.20.1
+
+Copyright 2014 Paho Lurie-Gregg
+
+========================================================================
+[27] Apache-2.0 版权声明
+
+unicode-script v0.5.9
+
+Copyright 2021 The Unicode-rs Developers
+
+========================================================================
+[28] Apache-2.0 版权声明
+
+windows v0.62.2, windows-collections v0.3.2, windows-core v0.62.2,
+windows-future v0.3.2, windows-implement v0.60.2, windows-interface v0.59.3,
+windows-link v0.101.0, windows-link v0.2.1, windows-numerics v0.3.1,
+windows-result v0.4.1, windows-strings v0.5.1, windows-sys v0.101.0, windows-sys
+v0.61.2, windows-threading v0.2.1
+
+Copyright (c) Microsoft Corporation.
+
+========================================================================
+[29] 上游版权声明
+
+ambient-authority v0.0.2
+
+Short version for non-lawyers:
+
+`ambient-authority` is triple-licensed under Apache 2.0 with the LLVM Exception,
+Apache 2.0, and MIT terms.
+
+
+Longer version:
+
+Copyrights in the `ambient-authority` project are retained by their contributors.
+No copyright assignment is required to contribute to the `ambient-authority`
+project.
+
+Some files include code derived from Rust's `libstd`; see the comments in
+the code for details.
+
+Except as otherwise noted (below and/or in individual files), `ambient-authority`
+is licensed under:
+
+ - the Apache License, Version 2.0, with the LLVM Exception
+   <LICENSE-Apache-2.0_WITH_LLVM-exception> or
+   <http://llvm.org/foundation/relicensing/LICENSE.txt>
+ - the Apache License, Version 2.0
+   <LICENSE-APACHE> or
+   <http://www.apache.org/licenses/LICENSE-2.0>,
+ - or the MIT license
+   <LICENSE-MIT> or
+   <http://opensource.org/licenses/MIT>,
+
+at your option.
+
+========================================================================
+[30] 上游版权声明
+
+cap-primitives v4.0.3
+
+Short version for non-lawyers:
+
+`cap-primitives` is triple-licensed under Apache 2.0 with the LLVM Exception,
+Apache 2.0, and MIT terms.
+
+
+Longer version:
+
+Copyrights in the `cap-primitives` project are retained by their contributors.
+No copyright assignment is required to contribute to the `cap-primitives`
+project.
+
+Some files include code derived from Rust's `libstd`; see the comments in
+the code for details.
+
+Except as otherwise noted (below and/or in individual files), `cap-primitives`
+is licensed under:
+
+ - the Apache License, Version 2.0, with the LLVM Exception
+   <LICENSE-Apache-2.0_WITH_LLVM-exception> or
+   <http://llvm.org/foundation/relicensing/LICENSE.txt>
+ - the Apache License, Version 2.0
+   <LICENSE-APACHE> or
+   <http://www.apache.org/licenses/LICENSE-2.0>,
+ - or the MIT license
+   <LICENSE-MIT> or
+   <http://opensource.org/licenses/MIT>,
+
+at your option.
+
+========================================================================
+[31] 上游版权声明
+
+cap-std v4.0.3
+
+Short version for non-lawyers:
+
+`cap-std` is triple-licensed under Apache 2.0 with the LLVM Exception,
+Apache 2.0, and MIT terms.
+
+
+Longer version:
+
+Copyrights in the `cap-std` project are retained by their contributors.
+No copyright assignment is required to contribute to the `cap-std`
+project.
+
+Some files include code derived from Rust's `libstd`; see the comments in
+the code for details.
+
+Except as otherwise noted (below and/or in individual files), `cap-std`
+is licensed under:
+
+ - the Apache License, Version 2.0, with the LLVM Exception
+   <LICENSE-Apache-2.0_WITH_LLVM-exception> or
+   <http://llvm.org/foundation/relicensing/LICENSE.txt>
+ - the Apache License, Version 2.0
+   <LICENSE-APACHE> or
+   <http://www.apache.org/licenses/LICENSE-2.0>,
+ - or the MIT license
+   <LICENSE-MIT> or
+   <http://opensource.org/licenses/MIT>,
+
+at your option.
+
+========================================================================
+[32] 上游版权声明
+
+encoding_rs v0.8.44
+
+encoding_rs is copyright Mozilla Foundation.
+
+Licensed under the Apache License, Version 2.0
+<LICENSE-APACHE or
+https://www.apache.org/licenses/LICENSE-2.0> or the MIT
+license <LICENSE-MIT or https://opensource.org/licenses/MIT>,
+at your option. All files in the project carrying such
+notice may not be copied, modified, or distributed except
+according to those terms.
+
+This crate includes data derived from the data files supplied
+with the WHATWG Encoding Standard, which, when incorporated into
+source code, are licensed under the BSD 3-Clause License
+<LICENSE-WHATWG>.
+
+Test code within encoding_rs is dedicated to the Public Domain when so
+designated (see the individual files for PD/CC0-dedicated sections).
+
+========================================================================
+[33] 上游版权声明
+
+fs-set-times v0.20.4
+
+Short version for non-lawyers:
+
+`fs-set-times` is triple-licensed under Apache 2.0 with the LLVM Exception,
+Apache 2.0, and MIT terms.
+
+
+Longer version:
+
+Copyrights in the `fs-set-times` project are retained by their contributors.
+No copyright assignment is required to contribute to the `fs-set-times`
+project.
+
+Some files include code derived from Rust's `libstd`; see the comments in
+the code for details.
+
+Except as otherwise noted (below and/or in individual files), `fs-set-times`
+is licensed under:
+
+ - the Apache License, Version 2.0, with the LLVM Exception
+   <LICENSE-Apache-2.0_WITH_LLVM-exception> or
+   <http://llvm.org/foundation/relicensing/LICENSE.txt>
+ - the Apache License, Version 2.0
+   <LICENSE-APACHE> or
+   <http://www.apache.org/licenses/LICENSE-2.0>,
+ - or the MIT license
+   <LICENSE-MIT> or
+   <http://opensource.org/licenses/MIT>,
+
+at your option.
+
+========================================================================
+[34] 上游版权声明
+
+io-extras v0.19.1
+
+Short version for non-lawyers:
+
+`io-extras` is triple-licensed under Apache 2.0 with the LLVM Exception,
+Apache 2.0, and MIT terms.
+
+
+Longer version:
+
+Copyrights in the `io-extras` project are retained by their contributors.
+No copyright assignment is required to contribute to the `io-extras`
+project.
+
+Some files include code derived from Rust's `libstd`; see the comments in
+the code for details.
+
+Except as otherwise noted (below and/or in individual files), `io-extras`
+is licensed under:
+
+ - the Apache License, Version 2.0, with the LLVM Exception
+   <LICENSE-Apache-2.0_WITH_LLVM-exception> or
+   <http://llvm.org/foundation/relicensing/LICENSE.txt>
+ - the Apache License, Version 2.0
+   <LICENSE-APACHE> or
+   <http://www.apache.org/licenses/LICENSE-2.0>,
+ - or the MIT license
+   <LICENSE-MIT> or
+   <http://opensource.org/licenses/MIT>,
+
+at your option.
+
+========================================================================
+[35] 上游版权声明
+
+io-lifetimes v2.0.4, io-lifetimes v3.0.2
+
+Short version for non-lawyers:
+
+`io-lifetimes` is triple-licensed under Apache 2.0 with the LLVM Exception,
+Apache 2.0, and MIT terms.
+
+
+Longer version:
+
+Copyrights in the `io-lifetimes` project are retained by their contributors.
+No copyright assignment is required to contribute to the `io-lifetimes`
+project.
+
+Some files include code derived from Rust's `libstd`; see the comments in
+the code for details.
+
+Except as otherwise noted (below and/or in individual files), `io-lifetimes`
+is licensed under:
+
+ - the Apache License, Version 2.0, with the LLVM Exception
+   <LICENSE-Apache-2.0_WITH_LLVM-exception> or
+   <http://llvm.org/foundation/relicensing/LICENSE.txt>
+ - the Apache License, Version 2.0
+   <LICENSE-APACHE> or
+   <http://www.apache.org/licenses/LICENSE-2.0>,
+ - or the MIT license
+   <LICENSE-MIT> or
+   <http://opensource.org/licenses/MIT>,
+
+at your option.
+
+========================================================================
+[36] 上游版权声明
+
+multiversion_no_op v1.0.0
+
+Copyright Mozilla Foundation
+
+Licensed under the Apache License (Version 2.0), or the MIT license,
+(the "Licenses") at your option. You may not use this file except in
+compliance with one of the Licenses. You may obtain copies of the
+Licenses at:
+
+   https://www.apache.org/licenses/LICENSE-2.0
+   https://opensource.org/licenses/MIT
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the Licenses is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the Licenses for the specific language governing permissions and
+limitations under the Licenses.
+
+========================================================================
+[37] 上游版权声明
+
+normpath v1.5.2
+
+Copyright (c) 2020 dylni (https://github.com/dylni)
+
+Some files also include explicit copyright notices.
+
+Licensed under the Apache License, Version 2.0 <LICENSE-APACHE> or the MIT
+license <LICENSE-MIT>, at your option. All files in this project may not be
+copied, modified, or distributed except according to those terms.
+
+========================================================================
+[38] 上游版权声明
+
+unicode-bidi v0.3.18
+
+This project is copyright 2015, The Servo Project Developers (given in the
+file AUTHORS).
+
+Licensed under the Apache License, Version 2.0 <LICENSE-APACHE or
+http://www.apache.org/licenses/LICENSE-2.0> or the MIT license <LICENSE-MIT or
+http://opensource.org/licenses/MIT>, at your option. All files in the project
+carrying such notice may not be copied, modified, or distributed except
+according to those terms.
+
+========================================================================
+[39] 上游版权声明
+
+unicode-id v0.3.7, unicode-properties v0.1.5, unicode-segmentation v1.14.0,
+unicode-width v0.2.3
+
+Licensed under the Apache License, Version 2.0
+<LICENSE-APACHE or
+http://www.apache.org/licenses/LICENSE-2.0> or the MIT
+license <LICENSE-MIT or http://opensource.org/licenses/MIT>,
+at your option. All files in the project carrying such
+notice may not be copied, modified, or distributed except
+according to those terms.
+
+========================================================================
+[40] 上游版权声明
+
+utf8_iter v1.1.0
+
+Copyright Mozilla Foundation
+
+Licensed under the Apache License (Version 2.0), or the MIT license,
+(the "Licenses") at your option. You may not use this file except in
+compliance with one of the Licenses. You may obtain copies of the
+Licenses at:
+
+   https://www.apache.org/licenses/LICENSE-2.0
+   https://opensource.org/licenses/MIT
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the Licenses is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the Licenses for the specific language governing permissions and
+limitations under the Licenses.
+
+--
+
+Test code is dedicated to the Public Domain when so designated (see
+the individual files for PD/CC0-dedicated sections).
+
+--
+
+The implementation for Utf8CharIndices was adapted from the
+CharIndices implementation of the Rust standard library at revision
+ab32548539ec38a939c1b58599249f3b54130026
+(https://github.com/rust-lang/rust/blob/ab32548539ec38a939c1b58599249f3b54130026/library/core/src/str/iter.rs).
+
+Excerpt from https://github.com/rust-lang/rust/blob/ab32548539ec38a939c1b58599249f3b54130026/COPYRIGHT ,
+which refers to
+https://github.com/rust-lang/rust/blob/ab32548539ec38a939c1b58599249f3b54130026/LICENSE-APACHE
+and
+https://github.com/rust-lang/rust/blob/ab32548539ec38a939c1b58599249f3b54130026/LICENSE-MIT
+:
+
+For full authorship information, see the version control history or
+https://thanks.rust-lang.org
+
+Except as otherwise noted (below and/or in individual files), Rust is
+licensed under the Apache License, Version 2.0 <LICENSE-APACHE> or
+<http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
+<LICENSE-MIT> or <http://opensource.org/licenses/MIT>, at your option.
+
+========================================================================
+[41] 上游版权声明
+
+utf_types v1.0.0
+
+Copyright Mozilla Foundation
+
+Licensed under the Apache License (Version 2.0), or the MIT license,
+(the "Licenses") at your option. You may not use this file except in
+compliance with one of the Licenses. You may obtain copies of the
+Licenses at:
+
+   https://www.apache.org/licenses/LICENSE-2.0
+   https://opensource.org/licenses/MIT
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the Licenses is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the Licenses for the specific language governing permissions and
+limitations under the Licenses.
+
+--
+
+Test code is dedicated to the Public Domain when so designated (see
+the individual files for PD/CC0-dedicated sections).
