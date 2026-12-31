@@ -410,8 +410,15 @@ mod tests {
         }
         let path = link.to_str().unwrap();
         let plan = prepare(path, "--new", "", false, &[r"C:\drop me".into()]).unwrap();
-        assert_eq!(plan.target, Target::Path(exe.clone()));
-        assert_eq!(plan.directory, Some(work));
+        // ShellLink can expand an 8.3 TEMP path to its long name.
+        let Target::Path(target) = plan.target else {
+            panic!("快捷方式应指向程序文件");
+        };
+        assert_eq!(target.canonicalize().unwrap(), exe.canonicalize().unwrap());
+        assert_eq!(
+            plan.directory.unwrap().canonicalize().unwrap(),
+            work.canonicalize().unwrap()
+        );
         assert_eq!(plan.args, r#"--stored --new "C:\drop me""#);
         let plan = prepare(path, "", dir.path().to_str().unwrap(), true, &[]).unwrap();
         assert_eq!(plan.directory.as_deref(), Some(dir.path()));
